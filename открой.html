@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Для Саши от ксюшии 💌</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: linear-gradient(145deg, #ffe9f1 0%, #ffd9e5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Georgia', 'Times New Roman', 'Palatino', serif;
+      padding: 20px;
+      margin: 0;
+      touch-action: manipulation;
+    }
+
+    /* главная карточка – конверт/письмо */
+    .card {
+      background: rgba(255, 245, 248, 0.75);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border-radius: 48px 48px 48px 48px;
+      box-shadow: 0 20px 50px rgba(200, 100, 130, 0.25), 0 8px 24px rgba(255, 140, 170, 0.15);
+      width: 100%;
+      max-width: 400px;
+      padding: 24px 20px 30px;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 220, 230, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* декоративные элементы — сердечки и цветы */
+    .card::before {
+      content: "🌸";
+      position: absolute;
+      top: -8px;
+      left: 10px;
+      font-size: 32px;
+      opacity: 0.2;
+      transform: rotate(-12deg);
+    }
+    .card::after {
+      content: "🌷";
+      position: absolute;
+      bottom: -6px;
+      right: 10px;
+      font-size: 36px;
+      opacity: 0.2;
+      transform: rotate(8deg);
+    }
+
+    /* конверт (кликабельный) */
+    .envelope {
+      background: #fff5f9;
+      border-radius: 60px 60px 40px 40px;
+      padding: 30px 20px 28px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #f0c8d8, 0 12px 28px rgba(200, 100, 130, 0.2);
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+      border: 2px solid #ffc1d0;
+      position: relative;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .envelope:active {
+      transform: scale(0.96);
+      box-shadow: 0 2px 0 #e8b0c0, 0 8px 18px rgba(200, 100, 130, 0.15);
+    }
+
+    .envelope-icon {
+      font-size: 72px;
+      line-height: 1;
+      display: block;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 6px 8px rgba(200, 80, 120, 0.2));
+      transition: transform 0.2s ease;
+    }
+
+    .envelope:hover .envelope-icon {
+      transform: scale(1.03);
+    }
+
+    .envelope-text {
+      font-size: 20px;
+      font-weight: 400;
+      color: #b35f7a;
+      letter-spacing: 3px;
+      background: rgba(255, 220, 230, 0.4);
+      display: inline-block;
+      padding: 4px 24px;
+      border-radius: 60px;
+      backdrop-filter: blur(2px);
+      font-family: 'Georgia', serif;
+      border: 1px solid #ffd0db;
+      margin-top: 6px;
+    }
+
+    .envelope small {
+      display: block;
+      font-size: 15px;
+      color: #b97089;
+      margin-top: 12px;
+      font-style: italic;
+      opacity: 0.7;
+      letter-spacing: 1px;
+    }
+
+    /* само письмо (изначально скрыто) */
+    .letter {
+      display: none;
+      margin-top: 20px;
+      background: rgba(255, 250, 252, 0.8);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 40px 40px 30px 30px;
+      padding: 28px 22px 32px;
+      box-shadow: inset 0 0 0 1px rgba(255, 200, 215, 0.5), 0 12px 30px rgba(200, 100, 130, 0.15);
+      border: 1px solid #ffdae6;
+      position: relative;
+      animation: fadeLetter 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+    }
+
+    @keyframes fadeLetter {
+      0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .letter-header {
+      text-align: center;
+      font-size: 26px;
+      letter-spacing: 4px;
+      color: #b35f7a;
+      border-bottom: 2px dashed #fbc8d6;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    .letter-header span {
+      background: #ffeef2;
+      padding: 0 16px;
+      border-radius: 60px;
+      display: inline-block;
+      font-size: 20px;
+    }
+
+    .letter-body {
+      font-size: 18px;
+      line-height: 1.7;
+      color: #4c2e3a;
+      padding: 0 4px;
+    }
+
+    .letter-body p {
+      margin-bottom: 18px;
+      text-indent: 0;
+      position: relative;
+      padding-left: 4px;
+    }
+
+    .letter-body .greeting {
+      font-size: 22px;
+      font-weight: 500;
+      color: #9f4c6a;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .letter-body .greeting::before {
+      content: "☁️ ";
+      opacity: 0.7;
+    }
+
+    .letter-body .greeting::after {
+      content: " ☁️";
+      opacity: 0.7;
+    }
+
+    .letter-body .heart-line {
+      text-align: center;
+      font-size: 26px;
+      letter-spacing: 10px;
+      color: #d47997;
+      margin: 16px 0 10px;
+      opacity: 0.6;
+    }
+
+    .letter-body .closing {
+      margin-top: 24px;
+      text-align: right;
+      font-size: 20px;
+      font-style: italic;
+      color: #b35f7a;
+      border-top: 1px solid #fcd3df;
+      padding-top: 18px;
+      letter-spacing: 1px;
+    }
+
+    .letter-body .closing span {
+      background: #ffecf0;
+      padding: 3px 16px;
+      border-radius: 60px;
+      display: inline-block;
+      font-size: 18px;
+      border: 1px solid #ffc8d6;
+    }
+
+    .letter-body .tiny-note {
+      font-size: 15px;
+      text-align: center;
+      color: #b57a8d;
+      margin-top: 10px;
+      opacity: 0.7;
+      letter-spacing: 2px;
+    }
+
+    /* кнопка "закрыть письмо" */
+    .close-btn {
+      display: block;
+      margin: 22px auto 0;
+      background: #ffd9e4;
+      border: none;
+      border-radius: 60px;
+      padding: 12px 28px;
+      font-size: 18px;
+      font-family: 'Georgia', serif;
+      color: #884f66;
+      border: 1px solid #fbb8cc;
+      box-shadow: 0 4px 0 #dba8b8, 0 4px 12px rgba(180, 80, 110, 0.15);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+      font-weight: 400;
+      letter-spacing: 2px;
+      background: #fff0f4;
+      width: fit-content;
+      backdrop-filter: blur(2px);
+    }
+
+    .close-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 0px 0 #dba8b8, 0 6px 14px rgba(180, 80, 110, 0.1);
+    }
+
+    /* скрытый класс */
+    .hidden {
+      display: none !important;
+    }
+
+    .visible {
+      display: block !important;
+    }
+
+    /* адаптив для совсем маленьких экранов */
+    @media (max-width: 420px) {
+      .card {
+        padding: 16px 14px 22px;
+        border-radius: 36px;
+      }
+      .envelope {
+        padding: 24px 12px 20px;
+      }
+      .envelope-icon {
+        font-size: 64px;
+      }
+      .letter-body {
+        font-size: 17px;
+      }
+      .letter-header {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" role="main">
+  <!-- КОНВЕРТ (кликабельный) -->
+  <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Открыть письмо для Саши">
+    <span class="envelope-icon">✉️</span>
+    <div class="envelope-text">нажми, чтобы открыть</div>
+    <small>💌 для Саши</small>
+  </div>
+
+  <!-- ПИСЬМО (скрыто) -->
+  <div id="letter" class="letter">
+    <div class="letter-header">
+      <span>💐 для Саши</span>
+    </div>
+    <div class="letter-body">
+      <p class="greeting">Сашуля,</p>
+      <p>
+        Каждое утро становится для меня радостнее, потому что есть твое доброе утро. 
+        Ты — как тёплый луч солнца который дарит тепло.✨
+      </p>
+      <p>
+        Сегодня хочу сказать тебе самое важное: ты делаешь меня радостнее и гораздо счастливее чем было без тебя.Слушать тебя и твои комплименты  мне хочется вечно. 🎵🌸
+      </p>
+      <div class="heart-line">♡ ♡ ♡</div>
+      <p>
+        Пусть у тебя всё складывается легко,и радостно. 
+        Ты заслуживаешь самых тёплых мгновений и сюрпризов 
+        и безграничной радости 
+        каждый день. 🌸
+      </p>
+      <p>
+        Спасибо, что ты есть. Твоя энергия вдохновляет, твоя забота согревает и радует меня очень очень. Береги себя,пожалуйста🙂‍↔️
+      </p>
+      <div class="heart-line">✿ ✿ ✿</div>
+      <p class="tiny-note">
+        ⚘🌸⚘
+      </p>
+      <div class="closing">
+        <span>от ксюши</span>
+      </div>
+    </div>
+    <!-- кнопка закрыть письмо (возврат к конверту) -->
+    <button id="closeLetterBtn" class="close-btn">✧ закрыть письмо ✧</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const closeBtn = document.getElementById('closeLetterBtn');
+
+    // Функция открыть письмо (конверт скрыть, письмо показать)
+    function openLetter() {
+      if (!letter.classList.contains('visible')) {
+        envelope.classList.add('hidden');
+        letter.classList.add('visible');
+        // небольшой тактильный отклик (вибрация если поддерживается)
+        if (navigator.vibrate) navigator.vibrate(8);
+      }
+    }
+
+    // Функция закрыть письмо (показать конверт, скрыть письмо)
+    function closeLetter() {
+      if (letter.classList.contains('visible')) {
+        letter.classList.remove('visible');
+        envelope.classList.remove('hidden');
+        if (navigator.vibrate) navigator.vibrate(5);
+      }
+    }
+
+    // Открытие по клику на конверт (или касанию)
+    envelope.addEventListener('click', function(e) {
+      e.stopPropagation();
+      openLetter();
+    });
+
+    // Для доступности – по нажатию Enter / Space на конверте
+    envelope.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLetter();
+      }
+    });
+
+    // Закрытие по клику на кнопку
+    closeBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      closeLetter();
+    });
+
+    // Также закрытие по нажатию на фон письма (не на текст) – 
+    // но чтобы случайно не закрыть, сделаем только если клик именно на .letter (а не на дочерние)
+    // Однако мы хотим, чтобы закрытие было только через кнопку, поэтому не добавляем.
+
+    // Если пользователь нажмет на пустое место внутри письма — ничего не произойдет.
+    // Но можем добавить закрытие по свайпу вниз? — но для простоты оставляем кнопку.
+
+    // Дополнительно: при открытии письма можно скрыть конверт полностью
+    // и наоборот. Уже реализовано.
+
+    // Если письмо уже открыто (например, при обновлении) — скрываем письмо, показываем конверт
+    // (страница всегда загружается с конвертом)
+    window.addEventListener('load', function() {
+      // Гарантируем, что конверт виден, письмо скрыто
+      envelope.classList.remove('hidden');
+      letter.classList.remove('visible');
+    });
+
+    // Предотвращаем случайное выделение текста при клике на конверт
+    envelope.addEventListener('mousedown', function(e) {
+      e.preventDefault(); // небольшая хитрость, чтобы не было выделения
+    });
+
+    // Для touch-устройств: отключаем двойное масштабирование на конверте
+    envelope.addEventListener('touchstart', function(e) {
+      // ничего не делаем, просто разрешаем касание
+    }, { passive: true });
+
+    // Для кнопки close тоже убираем выделение
+    closeBtn.addEventListener('mousedown', function(e) {
+      e.preventDefault();
+    });
+
+  })();
+</script>
+
+</body>
+</html>
